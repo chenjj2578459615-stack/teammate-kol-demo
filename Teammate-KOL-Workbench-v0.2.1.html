@@ -2982,15 +2982,20 @@
       .kol-top-tabs {
         grid-area: tabs;
         display: flex;
-        gap: 2px;
+        align-items: stretch;
+        gap: 8px;
         max-width: 100%;
         overflow-x: auto;
         scrollbar-width: none;
+        justify-self: center;
+      }
+      .kol-top-tab-group {
+        display: flex;
+        flex: none;
+        gap: 2px;
         padding: 4px;
-        border: 1px solid var(--workspace-divider);
         border-radius: 999px;
         background: var(--bg);
-        justify-self: center;
       }
       .kol-top-tab {
         font: var(--type-control);
@@ -3009,6 +3014,19 @@
       .kol-top-tab:focus-visible { outline-offset: -2px; }
       .kol-top-tab:hover { color: var(--ink); }
       .kol-top-tab[aria-current="page"] { color: var(--blue); background: var(--paper); box-shadow: 0 1px 3px #20212416; }
+      .kol-top-tabs .kol-chat-tab {
+        padding-inline: 16px;
+        border-radius: 999px;
+        background: var(--blue-soft);
+        color: color-mix(in srgb, var(--blue) 84%, var(--ink));
+      }
+      .kol-top-tabs .kol-chat-tab svg { color: inherit; }
+      .kol-top-tabs .kol-chat-tab:hover { background: color-mix(in srgb, var(--blue) 14%, var(--blue-soft)); }
+      .kol-top-tabs .kol-chat-tab[aria-current="page"] {
+        background: #2d5be4;
+        color: #fff;
+        box-shadow: none;
+      }
       .kol-top-tools { grid-area: tools; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: 40px; }
       .kol-top-profile:hover { background: var(--bg); }
       .workbench-empty {
@@ -3040,6 +3058,7 @@
       @media (max-width: 780px) {
         .kol-topbar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand tools" "tabs tabs"; gap: 8px; }
         .kol-top-tab { padding-inline: 8px; }
+        .kol-top-tabs .kol-chat-tab { padding-inline: 12px; }
       }
       .main-content > .discovery-page { display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; }
       .discovery-search-area { display: grid; flex: none; gap: 8px; }
@@ -3120,6 +3139,24 @@
       .discovery-cover > span { display: flex; align-items: center; gap: 4px; position: absolute; inset: auto 4px 4px; width: max-content; max-width: calc(100% - 8px); padding: 2px 4px; border-radius: 4px; color: #fff; background: #202124d4; }
       .discovery-cover small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .discovery-cover:hover > span { background: #1f4fc9; }
+      .discovery-video-preview {
+        --preview-inset: clamp(8px, 1.5vw, 16px);
+        position: fixed; z-index: 10;
+        inset-inline-end: var(--preview-inset);
+        inset-block-end: calc(64px + env(safe-area-inset-bottom));
+        width: min(420px, calc(100% - 2 * var(--preview-inset)));
+        display: grid; gap: 8px; padding: 12px;
+        border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: var(--lift);
+      }
+      .discovery-video-preview:empty { display: none; }
+      .video-preview-header, .video-preview-footer { display: flex; align-items: center; gap: 8px; }
+      .video-preview-header > div { flex: 1; min-width: 0; }
+      .video-preview-header strong { display: block; font: var(--type-item-title); }
+      .video-preview-header .icon-button { flex: none; width: 32px; height: 32px; min-height: 32px; padding: 0; background: var(--control); }
+      .video-preview-player { aspect-ratio: 16 / 9; max-height: 44dvh; background: #121722; border-radius: 12px; overflow: hidden; }
+      .video-preview-player :is(video, iframe) { display: block; width: 100%; height: 100%; border: 0; }
+      .video-preview-footer { justify-content: space-between; flex-wrap: wrap; color: var(--muted); }
+      .video-preview-footer a { color: var(--blue); font: var(--type-control-compact); }
       .discovery-video-row { grid-template-columns: minmax(100px,160px) minmax(0,1fr) minmax(132px,19%) 20px; }
       .discovery-video-author { display: flex; align-items: center; gap: 8px; min-width: 0; text-align: left; padding-left: 12px; border-left: 1px solid var(--workspace-divider); }
       .discovery-video-author:hover:is(button) { color: var(--blue); }
@@ -3812,6 +3849,7 @@
   <body>
     <div id="app"></div>
     <div id="floating"></div>
+    <aside id="discovery-video-preview" class="discovery-video-preview" aria-label="视频预览"></aside>
     <dialog class="app-settings" id="app-settings" aria-labelledby="app-settings-title"></dialog>
     <div id="annotation-layer"></div>
     <div id="notification" role="status" aria-live="polite"></div>
@@ -6059,7 +6097,7 @@
         return refs.map((r) => refChip(r, remove)).join("");
       }
       const navItems = [
-        ["workbench", "首页", "M486.4 51.2c144.0768 0 263.2704 42.3936 341.76 108.032C922.368 238.08 972.8 346.368 972.8 504.6784 972.8 747.4176 795.0336 921.6 486.4 921.6 177.7664 921.6 0 747.4176 0 504.6784 0 346.368 50.4832 238.0288 144.64 159.232 223.1296 93.5936 342.272 51.2 486.4 51.2zM870.4 504.6784c0-128-37.0688-207.616-107.9296-266.9056C702.5664 187.6992 606.72 153.6 486.4 153.6c-120.32 0-216.2176 34.0992-276.0704 84.1728C139.4688 297.0624 102.4 376.6784 102.4 504.6784 102.4 690.3808 233.8304 819.2 486.4 819.2S870.4 690.3808 870.4 504.6784z m-107.7248 16.2816a25.6 25.6 0 0 1-2.8672 34.4576C701.5424 607.5392 609.0752 665.6 486.4 665.6s-215.1424-58.0608-273.408-110.1824a25.6 25.6 0 0 1-2.8672-34.4576l40.448-51.6096a21.1968 21.1968 0 0 1 31.2832-3.072c43.6736 39.0656 113.1008 82.944 204.544 82.944s160.8704-43.8784 204.544-82.944a21.1968 21.1968 0 0 1 31.232 3.072l40.448 51.6096z"],
+        ["workbench", "达人", "M486.4 51.2c144.0768 0 263.2704 42.3936 341.76 108.032C922.368 238.08 972.8 346.368 972.8 504.6784 972.8 747.4176 795.0336 921.6 486.4 921.6 177.7664 921.6 0 747.4176 0 504.6784 0 346.368 50.4832 238.0288 144.64 159.232 223.1296 93.5936 342.272 51.2 486.4 51.2zM870.4 504.6784c0-128-37.0688-207.616-107.9296-266.9056C702.5664 187.6992 606.72 153.6 486.4 153.6c-120.32 0-216.2176 34.0992-276.0704 84.1728C139.4688 297.0624 102.4 376.6784 102.4 504.6784 102.4 690.3808 233.8304 819.2 486.4 819.2S870.4 690.3808 870.4 504.6784z m-107.7248 16.2816a25.6 25.6 0 0 1-2.8672 34.4576C701.5424 607.5392 609.0752 665.6 486.4 665.6s-215.1424-58.0608-273.408-110.1824a25.6 25.6 0 0 1-2.8672-34.4576l40.448-51.6096a21.1968 21.1968 0 0 1 31.2832-3.072c43.6736 39.0656 113.1008 82.944 204.544 82.944s160.8704-43.8784 204.544-82.944a21.1968 21.1968 0 0 1 31.232 3.072l40.448 51.6096z"],
         ["chat", "会话", "M512 64a448 448 0 1 1-225.344 835.264l-153.92 41.984a40.704 40.704 0 0 1-49.984-49.984l41.984-153.92A448 448 0 0 1 512 64z m0 85.312a362.688 362.688 0 0 0-313.6 545.088l17.088 29.184-31.872 116.8 116.8-31.872 29.184 17.024A362.688 362.688 0 1 0 512 149.312z m0 160.64v0.064c23.552 0 42.688 19.136 42.688 42.688v116.544l116.608 0.064a42.688 42.688 0 0 1 0 85.376l-116.608-0.064v116.672a42.688 42.688 0 1 1-85.376 0V554.624H352.704a42.688 42.688 0 1 1 0-85.312h116.608V352.64c0-23.552 19.136-42.624 42.688-42.688z"],
         ["discover", "发现", "M169.21 452.05h73c0-113.18 93-205.25 207.4-205.25v-72.61c-74.87 0-145.27 28.88-198.22 81.33s-82.18 122.28-82.18 196.53z", "M965.78 908.28l-213-210.93A382.6 382.6 0 0 0 841 452.05c0-103.61-40.73-201-114.69-274.26S554.14 64.27 449.62 64.27s-202.78 40.32-276.7 113.52-114.7 170.65-114.7 274.26 40.78 201 114.7 274.25 172.18 113.52 276.7 113.52c93.18 0 181.37-32.06 251.79-90.89l212.85 210.8zM449.62 767.21c-85.07 0-165-32.8-225.19-92.36s-93.2-138.65-93.2-222.8 33.1-163.28 93.2-222.8 140.12-92.37 225.19-92.37 165 32.81 225.19 92.37S768 367.89 768 452.05s-33.1 163.28-93.2 222.8-140.1 92.36-225.18 92.36z"],
         ["assets", "资产", "M510.4 243.2c8 27.2 33.6 44.8 60.8 44.8h259.2c0-35.2-28.8-64-64-64H504l6.4 19.2zM484.8 160h281.6c70.4 0 128 57.6 128 128v25.6c30.4 24 51.2 60.8 51.2 102.4v384c0 70.4-57.6 128-128 128H208c-70.4 0-128-57.6-128-128V224c0-70.4 57.6-128 128-128h164.8c46.4 0 89.6 25.6 112 64z m-112 0H208c-35.2 0-64 28.8-64 64v576c0 35.2 28.8 64 64 64h608c35.2 0 64-28.8 64-64V416c0-35.2-28.8-64-64-64H574.4c-56 0-105.6-36.8-121.6-89.6l-19.2-57.6c-8-27.2-32-44.8-60.8-44.8zM272 704h256c17.6 0 32 14.4 32 32s-14.4 32-32 32H272c-17.6 0-32-14.4-32-32s14.4-32 32-32z"],
@@ -6834,6 +6872,7 @@
         tab.batchExpanded = expanded;
       }, true);
       function render() {
+        if (state.view !== "discover" && discoveryPreviewTrigger) closeDiscoveryVideo();
         const historyScroll = app.querySelector(".history")?.scrollTop || 0;
         const lastTable = app.querySelector(".home-account-scroll");
         if (lastTable) ui.homeTableScroll = { left: lastTable.scrollLeft, top: lastTable.scrollTop };
@@ -6958,12 +6997,15 @@
         }
       }
       function renderKolTopbar(canOpenPane) {
+        const englishLabels = { workbench: "Creators", discover: "Discover", assets: "Assets", chat: "Chat" };
+        const renderTab = ([id, label]) => `<button type="button" class="kol-top-tab${id === "chat" ? " kol-chat-tab" : ""}" data-action="nav" data-view="${id}"${id === state.view ? ' aria-current="page"' : ""}>${kolNavigationIcon(id)}${uiText(label, englishLabels[id])}</button>`;
         return `<header class="kol-topbar">
           <button type="button" class="mode-trigger" data-action="mode-menu" aria-expanded="${ui.popover?.type === "mode"}">
             <span class="mode-mark">T</span><strong>Teammate KOL</strong>${icon("down", "sm")}
           </button>
           <nav class="kol-top-tabs" aria-label="${uiText("主导航","Main navigation")}">
-            ${navItems.map(([id, label]) => `<button type="button" class="kol-top-tab" data-action="nav" data-view="${id}"${id === state.view ? ' aria-current="page"' : ""}>${kolNavigationIcon(id)}${uiText(label, { workbench:"Home", chat:"Chat", discover:"Discover", mail:"Mail", assets:"Assets" }[id])}</button>`).join("")}
+            <div class="kol-top-tab-group">${navItems.filter(([id]) => id !== "chat").map(renderTab).join("")}</div>
+            ${renderTab(navItems.find(([id]) => id === "chat"))}
           </nav>
           <div class="kol-top-tools">
             ${state.view === "chat" || (state.view === "workbench" && ui.homeFullId) ? `<button type="button" class="icon-button mobile-menu" data-action="mobile-rail" aria-label="会话导航" aria-expanded="${ui.railOpen}">${icon("users")}</button>` : ""}
@@ -7402,7 +7444,7 @@
         const conv = current();
         const kol = state.mode === "KOL";
         if (!dock && !inMail && kol && state.kolChatMode === "creator" && !conv.creatorId) {
-          return '<div class="workbench-empty"><h2>选择一个达人账号</h2><p>从左侧选择达人，或返回首页添加达人。</p><button class="button primary" data-action="nav" data-view="workbench">返回首页</button></div>';
+          return '<div class="workbench-empty"><h2>选择一个达人账号</h2><p>从左侧选择达人，或到达人列表添加账号。</p><button class="button primary" data-action="nav" data-view="workbench">返回达人列表</button></div>';
         }
         const empty = !conv.messages.length;
         if (empty && !conv.creatorId && (dock || !kol)) {
@@ -8562,7 +8604,7 @@
       }
       function renderHomeCreatorDetails(person) {
         const homepage = creatorHomepage(person);
-        const backLabel = ui.homeDetailFromChat ? "返回会话" : ui.homeBriefId ? "返回达人资料" : "返回首页";
+        const backLabel = ui.homeDetailFromChat ? "返回会话" : ui.homeBriefId ? "返回达人资料" : "返回达人列表";
         const sample = creatorDetailSample(person);
         const page = ui.detailPage;
         const accounts = homeSocialAccounts(person);
@@ -8926,8 +8968,80 @@
         if (ui.discoveryOrder === "engagement") entries.sort((a, b) => (homeAccountValue(b, "engagement10") || 0) - (homeAccountValue(a, "engagement10") || 0));
         return criteria.limit ? entries.slice(0, criteria.limit) : entries;
       }
+      const discoverySampleVideos = {
+        coffee: {
+          url: "https://upload.wikimedia.org/wikipedia/commons/0/00/Bialetti_in_action.webm",
+          credit: "Levin Holtkamp",
+          source: "https://commons.wikimedia.org/wiki/File:Bialetti_in_action.webm",
+        },
+        travel: {
+          url: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Al-_Jahlieh_Hike.webm",
+          credit: "باسم",
+          source: "https://commons.wikimedia.org/wiki/File:Al-_Jahlieh_Hike.webm",
+        },
+        summer: {
+          url: "https://upload.wikimedia.org/wikipedia/commons/1/16/Waves_at_Hikkaduwa_beach%2C_Sri_Lanka.webm",
+          credit: "Jan Kranendonk",
+          source: "https://commons.wikimedia.org/wiki/File:Waves_at_Hikkaduwa_beach,_Sri_Lanka.webm",
+        },
+      };
+      const discoveryPreview = document.getElementById("discovery-video-preview");
+      let discoveryPreviewTrigger;
+
+      function discoveryVideoPlayer(url) {
+        const host = url.hostname.replace(/^www\./, "");
+        const [first, second, third] = url.pathname.split("/").filter(Boolean);
+        const youtubeId = host === "youtu.be" ? first : ["youtube.com", "m.youtube.com"].includes(host)
+          ? url.searchParams.get("v") || (["shorts", "live", "embed"].includes(first) ? second : "") : "";
+        if (/^[\w-]{11}$/.test(youtubeId || "")) return "https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&mute=1";
+        if (host === "tiktok.com" && second === "video" && /^\d+$/.test(third || ""))
+          return "https://www.tiktok.com/player/v1/" + third + "?autoplay=1&muted=1";
+        if (host === "instagram.com" && ["reel", "p", "tv"].includes(first) && /^[\w-]+$/.test(second || ""))
+          return "https://www.instagram.com/" + first + "/" + second + "/embed/";
+        return url.href;
+      }
+
+      function openDiscoveryVideo(post, trigger) {
+        const sample = discoverySampleVideos[post.image] || discoverySampleVideos.travel;
+        const source = post.sourceUrl || post.url;
+        let url;
+        if (source) {
+          try {
+            const candidate = new URL(source);
+            if (["https:", "http:"].includes(candidate.protocol)) url = candidate;
+          } catch {
+            // A sample clip keeps the preview usable with incomplete demo data.
+          }
+        }
+        const title = esc(post.title);
+        const mediaUrl = url?.href || sample.url;
+        const direct = !url || /\.(?:mp4|webm|ogg|ogv)$/i.test(url.pathname);
+        discoveryPreviewTrigger = trigger;
+        discoveryPreview.innerHTML = /* HTML */ `<header class="video-preview-header">
+          <div><strong class="truncate" title="${title}">${title}</strong>
+            <small class="item-metadata">${esc(post.creator)} · ${esc(post.platform)}</small></div>
+          <button type="button" class="icon-button" data-action="close-discovery-video" aria-label="关闭视频预览">${icon("close", "sm")}</button>
+        </header>
+        <div class="video-preview-player">${direct
+          ? `<video src="${esc(mediaUrl)}" aria-label="${title}" autoplay muted controls playsinline preload="metadata"></video>`
+          : `<iframe src="${esc(discoveryVideoPlayer(url))}" title="${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`}</div>
+        <footer class="video-preview-footer">
+          ${url ? '<small>小窗无法播放时，可打开原视频</small>' : `<small>演示视频 · <a href="${esc(sample.source)}" target="_blank" rel="noopener noreferrer">${esc(sample.credit)} · CC BY-SA 4.0</a></small>`}
+          <a href="${esc(mediaUrl)}" target="_blank" rel="noopener noreferrer">${url ? "打开原视频" : "在浏览器打开"} ↗</a>
+        </footer>`;
+        discoveryPreview.querySelector("button").focus({ preventScroll: true });
+      }
+
+      function closeDiscoveryVideo(restoreFocus = false) {
+        discoveryPreview.replaceChildren();
+        if (restoreFocus) discoveryPreviewTrigger?.focus({ preventScroll: true });
+        discoveryPreviewTrigger = null;
+      }
+
       function discoveryVideoCover(post, inlineMetrics = false) {
-        return `<button type="button" class="discovery-cover" data-action="hotspot-content-detail" data-id="${esc(post.id)}" aria-label="查看视频详情 ${esc(post.title)}" title="${esc(post.title)}">
+        const action = inlineMetrics ? "preview-discovery-video" : "hotspot-content-detail";
+        const label = inlineMetrics ? "预览视频" : "查看视频详情";
+        return `<button type="button" class="discovery-cover" data-action="${action}" data-id="${esc(post.id)}" aria-label="${label} ${esc(post.title)}" title="${esc(post.title)}">
           <img src="${MEDIA[post.image]}" alt="" loading="lazy">
           <span>${icon("play", "sm")}${inlineMetrics ? `<small>${esc(post.views)}</small>` : ""}</span>
         </button>`;
@@ -13977,6 +14091,14 @@
             if (state.view === "chat") openTab({ key: "trend-" + id, type: "trend", id });
             else showDialog("detail", { kind: "trend", id });
             break;
+          case "preview-discovery-video": {
+            const post = trendContents.find((item) => item.id === id);
+            if (post) openDiscoveryVideo(post, button);
+            break;
+          }
+          case "close-discovery-video":
+            closeDiscoveryVideo(true);
+            break;
           case "hotspot-content-detail":
             openReference({ type:"content", id });
             break;
@@ -15429,6 +15551,11 @@
         }
       });
       document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && discoveryPreviewTrigger && !ui.dialog && !ui.popover && !settingsDialog.open) {
+          event.preventDefault();
+          closeDiscoveryVideo(true);
+          return;
+        }
         if (event.key === "Escape" && ui.dialog?.type === "asset-purge" && ui.dialog.busy) {
           event.preventDefault();
           return;
@@ -15703,7 +15830,7 @@
         save();
       }
 
-      const demoVersion = "0.2.0";
+      const demoVersion = "0.2.1";
       const releaseRepo = "chenjj2578459615-stack/teammate-kol-demo";
       const releasePage = "https://github.com/" + releaseRepo + "/releases/latest";
       const accountName = "Luma 团队";
@@ -15714,7 +15841,7 @@
         ["updates", "更新", "Updates", "refresh"], ["help", "帮助", "Help", "file"],
       ];
       const helpTopics = [
-        ["首页与达人", "Home and creators", "选择平台查看已加入的达人。点击达人名称可打开资料，点击会话图标可进入该账号的会话。", "Select a platform to browse saved creators. Select a name to open their profile, or use the chat icon to open that account’s conversation."],
+        ["达人", "Creators", "选择平台查看已加入的达人。点击达人名称可打开资料，点击会话图标可进入该账号的会话。", "Select a platform to browse saved creators. Select a name to open their profile, or use the chat icon to open that account’s conversation."],
         ["会话与引用", "Chat and references", "在「达人」中处理单个账号的合作，在「通用」中处理批量任务。输入 @ 可以搜索并引用达人或资产。", "Use Creator chats for individual accounts and General chats for batch tasks. Type @ to search for and reference creators or assets."],
         ["发现与资产", "Discover and assets", "在「发现」搜索达人和视频。在「资产」上传文件，或新建文件夹整理合同模板、Brief 等资料。", "Use Discover to find creators and videos. Use Assets to upload files and organize briefs, contract templates, and other material into folders."],
       ];

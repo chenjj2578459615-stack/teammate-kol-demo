@@ -2619,7 +2619,7 @@
       .home-account-popover-options label { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px; border-radius: 8px; cursor: pointer; }
       .home-account-popover-options label:hover { background: var(--control); }
       .home-account-popover-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-      .creator-chat-context .creator-chat-platform { font: var(--type-meta); display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
+      .creator-chat-context .creator-chat-platform { font: var(--type-meta); display: flex; align-items: center; gap: 4px; }
       .creator-chat-platform svg { width: 12px; height: 12px; }
       @container home-accounts (max-width: 760px) {
         .home-platform-tabs button { padding-inline: 8px; gap: 4px; }
@@ -2870,14 +2870,14 @@
         .workbench-row > .button, .workbench-demo-actions { justify-self: start; }
       }
 
-      .creator-conversation-rail { gap: 12px; }
+      .creator-conversation-rail { gap: 8px; }
       .chat-mode-tabs {
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
         align-self: stretch; flex: none; position: relative; isolation: isolate;
       }
       .chat-mode-indicator {
         position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 11px) / 2);
-        border-radius: 999px; background: #fff; box-shadow: 0 2px 6px #22284113;
+        border-radius: 999px; background: var(--paper);
         pointer-events: none; z-index: -1; transform: translateX(0);
       }
       [data-chat-mode="general"] .chat-mode-indicator { transform: translateX(calc(100% + 3px)); }
@@ -2885,7 +2885,7 @@
       .chat-mode-tabs > button.active { background: transparent; box-shadow: none; }
       .creator-rail-body { display: flex; flex: 1; min-height: 0; flex-direction: column; }
       .chat-mode-tabs + .creator-rail-body {
-        border-top: 1px solid var(--workspace-divider); padding-top: 12px;
+        border-top: 1px solid var(--workspace-divider); padding-top: 8px;
       }
       .creator-rail-viewport {
         position: relative; display: flex; flex: 1; min-height: 0; overflow: clip;
@@ -2896,7 +2896,9 @@
       .creator-rail-panel[inert] { position: absolute; inset: 0; }
       .creator-rail-control { flex: none; }
       .creator-rail-control > :is(.filter-select, .new-chat) { width: 100%; height: 40px; margin: 0; }
-      .creator-rail-control .new-chat[aria-current] { background: var(--blue-soft); color: var(--blue); box-shadow: none; }
+      .creator-conversation-rail .new-chat { background: var(--control); color: var(--ink); box-shadow: none; }
+      .creator-conversation-rail .new-chat:hover,
+      .creator-conversation-rail .new-chat[aria-current] { background: var(--blue-soft); color: var(--blue); }
       .chat-composer > .home-capabilities { width: 100%; margin: 0 0 12px; padding: 0; }
       .chat-empty-messages { display: grid; place-items: center; }
       .chat-empty-messages .greeting { margin: 0; }
@@ -2922,6 +2924,7 @@
       @container teammate-chat (max-width: 720px) {
         .pane-open > .workspace-body { flex-direction: column; }
         .pane-open > .workspace-body > .main { flex: 1; min-height: 0; }
+        .pane-open .creator-chat-context { margin-block-start: 8px; }
         .pane-frame > .pane-start-content { padding: 8px 12px; }
         .pane-start { padding-block: 0; }
         .pane-start #pane-start-results { margin-top: 8px; }
@@ -2939,16 +2942,28 @@
       .creator-rail-heading { font: var(--type-section-title); padding: 4px 8px; color: var(--muted); }
       .creator-rail-list { display: grid; align-content: start; gap: 4px; overflow: auto; scrollbar-width: thin; }
       .creator-rail-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px; border-radius: 12px; text-align: left; }
-      .creator-rail-item:hover { background: var(--paper); }
-      .creator-rail-item[aria-current] { background: var(--paper); color: var(--blue); font-weight: 650; }
+      .creator-rail-item:hover { background: var(--bg); }
+      .creator-rail-item[aria-current] { background: var(--blue-soft); color: var(--blue); font-weight: 650; }
       .asset-folders { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
       .asset-folders .button[aria-pressed="true"] { background: var(--blue-soft); color: var(--blue); }
-      .creator-chat-context > .grow { min-width: 0; }
-      @media (max-width: 790px) { .creator-conversation-rail.open { position: absolute; inset: 0 auto 0 0; border-radius: 0; } }
+      .creator-chat-context {
+        column-gap: 12px;
+        row-gap: 8px;
+        margin-inline-end: 8px;
+        margin-block-end: 8px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 12px;
+      }
+      .creator-chat-profile { display: flex; flex: 1 1 108px; align-items: center; gap: 8px; min-width: 0; }
+      .creator-chat-context .creator-chat-profile .grow { min-width: 0; }
+      .creator-chat-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-inline-start: auto; }
+      .creator-chat-actions .button { padding-inline: 10px; }
+      .creator-chat-context + .messages { padding-block-start: 8px; }
       .kol-topbar {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        grid-template-areas: "brand tabs tools";
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "brand tools";
         align-items: center;
         gap: 12px;
         padding: 8px clamp(8px, 1.5vw, 16px);
@@ -2957,7 +2972,30 @@
         flex: none;
       }
       .kol-shell { flex-direction: column; --workspace-divider: #dde0e6; }
-      .kol-shell-body { display: flex; flex: 1; min-height: 0; position: relative; }
+      .kol-shell-body {
+        --nav-inset: clamp(8px, 1.5vw, 16px);
+        display: flex; flex: 1; min-height: 0;
+      }
+      .kol-work-area { display: flex; flex: 1; min-width: 0; min-height: 0; position: relative; }
+      .kol-work-area:has(> .creator-conversation-rail) { gap: var(--nav-inset); padding: var(--nav-inset); }
+      .kol-work-area > .creator-conversation-rail {
+        flex-basis: clamp(184px, 14vw, 216px);
+        padding: 12px;
+        border: 0;
+        border-radius: 16px;
+        background: var(--paper);
+      }
+      .kol-work-area .detail-pane { border-radius: 12px; }
+      @media (max-width: 790px) {
+        .kol-work-area:has(> .creator-conversation-rail) { padding-inline: 0; }
+        .creator-chat-context { margin-inline: 8px; }
+        .kol-work-area > .creator-conversation-rail.open {
+          position: absolute;
+          inset: var(--nav-inset) auto var(--nav-inset) var(--nav-inset);
+          width: min(216px, calc(100% - 2 * var(--nav-inset)));
+          border-radius: 12px;
+        }
+      }
       .kol-brand {
         grid-area: brand;
         display: flex;
@@ -2973,41 +3011,39 @@
       }
       .kol-brand strong { font: var(--type-control-compact); }
       .kol-brand .mode-mark { width: 28px; height: 28px; }
-      .kol-top-tabs {
-        grid-area: tabs;
+      .kol-navigation {
         display: flex;
-        align-items: stretch;
+        flex: 0 0 56px;
+        flex-direction: column;
         gap: 8px;
-        max-width: 100%;
-        overflow-x: auto;
-        scrollbar-width: none;
-        justify-self: start;
+        margin-block: var(--nav-inset);
+        margin-inline-start: var(--nav-inset);
+        padding: 8px 6px;
+        border-radius: 16px;
+        background: var(--paper);
+        overflow-y: auto;
       }
-      .kol-top-tab-group {
-        display: flex;
+      .kol-nav-item {
+        display: grid;
         flex: none;
-        gap: 2px;
-        padding: 4px;
-        border-radius: 999px;
-        background: var(--bg);
-      }
-      .kol-top-tab {
-        font: var(--type-control);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: none;
-        gap: 4px;
-        padding: 8px 12px;
-        border-radius: 999px;
+        justify-items: center;
+        align-content: center;
+        gap: 3px;
+        min-height: 48px;
+        padding-block: 4px;
+        border-radius: 10px;
         color: var(--muted);
-        white-space: nowrap;
+        font: 400 11px / 1.4 var(--font-ui);
+        text-align: center;
       }
-      .kol-top-tab svg { width: 16px; height: 16px; color: #68748a; }
-      .kol-top-tab[aria-current="page"] svg { color: inherit; }
-      .kol-top-tab:focus-visible { outline-offset: -2px; }
-      .kol-top-tab:hover { color: var(--ink); }
-      .kol-top-tab[aria-current="page"] { color: var(--blue); background: var(--paper); box-shadow: 0 1px 3px #20212416; }
+      .kol-nav-item svg { width: 20px; height: 20px; }
+      .kol-nav-item:focus-visible { outline-offset: -2px; }
+      .kol-nav-item:hover { color: var(--ink); background: var(--bg); }
+      .kol-nav-item[aria-current="page"] {
+        color: var(--ink);
+        background: var(--control);
+        font-weight: 600;
+      }
       .kol-top-tools { grid-area: tools; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: 40px; }
       .kol-top-profile:hover { background: var(--bg); }
       .workbench-empty {
@@ -3033,17 +3069,30 @@
         color: var(--blue);
         background: var(--blue-soft);
       }
+      .creator-chat-empty {
+        display: grid; flex: 1 0 auto; place-items: center;
+        padding: 16px; text-align: center;
+      }
+      .creator-chat-empty-content { display: grid; justify-items: center; gap: 8px; }
+      .creator-chat-empty-content h2 { font: var(--type-empty-title); }
+      .creator-chat-empty-content p { max-width: 38ch; color: var(--muted); }
+      .creator-chat-empty-content .workbench-empty-actions { margin-top: 4px; }
+      #notification:has(.toast-action) { pointer-events: auto; }
+      .toast-action {
+        flex: none; padding: 4px 8px; border-radius: 8px;
+        color: inherit; background: #ffffff20; font: var(--type-control-compact);
+      }
+      .toast-action:hover { background: #ffffff38; }
       .workbench-empty h2 { font: var(--type-empty-title); letter-spacing: -.02em; }
       .workbench-empty p { max-width: 37ch; color: var(--muted); }
       .workbench-empty-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-      @media (max-width: 780px) {
-        .kol-top-tab { padding-inline: 8px; }
-      }
       @media (max-width: 620px) {
-        .kol-topbar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand tools" "tabs tabs"; gap: 8px; }
+        .kol-navigation { flex-basis: 48px; padding: 6px 2px; border-radius: 12px; }
+        .kol-nav-item { min-height: 44px; gap: 2px; font-size: 10px; }
+        .kol-nav-item svg { width: 18px; height: 18px; }
       }
       .main-content > .discovery-page { display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; }
-      .discovery-search-area { display: grid; flex: none; gap: 8px; }
+      .discovery-search-area { display: grid; grid-template-columns: minmax(0, 1fr); flex: none; gap: 8px; }
       .discovery-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
       .discovery-controls .tabs { flex: none; }
       .discovery-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-inline-start: auto; }
@@ -3052,6 +3101,10 @@
         .discovery-platform { order: 1; }
         .discovery-controls .tabs button { padding-inline: 12px; }
         .discovery-actions > .button { padding-inline: 8px; }
+      }
+      @container teammate-main (max-width: 300px) {
+        .discovery-platform { order: 0; margin-inline-start: auto; }
+        .discovery-actions { order: 1; }
       }
       #discover-results-region { display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; }
       #discover-results-region > .discovery-result-panel { display: flex; flex: 1; min-height: 0; flex-direction: column; overflow: hidden; }
@@ -3085,11 +3138,22 @@
       .discovery-results-footer nav { margin-inline-start: auto; }
       .discovery-row { display: grid; align-items: center; gap: 16px; padding: 16px; border-top: 1px solid var(--workspace-divider); min-width: 0; }
       .discovery-page .discovery-row { gap: 12px; padding: 8px 12px; }
+      .discovery-page .discovery-creator-row {
+        grid-template-columns: clamp(220px, 24cqi, 304px) minmax(0, 224px) minmax(0, 1fr);
+        column-gap: 16px;
+      }
       .discovery-page .discovery-creator-identity { grid-template-columns: 16px 44px minmax(0, 1fr); gap: 8px; }
       .discovery-page .discovery-avatar .avatar { width: 44px; height: 44px; }
-      .discovery-page .discovery-creator-media { grid-template-columns: repeat(4, minmax(0, 132px)); }
+      .discovery-page .discovery-creator-media { grid-template-columns: repeat(4, minmax(0, 120px)); }
       .discovery-page .discovery-video-row > .discovery-cover { max-width: 128px; }
-      .discovery-page .discovery-metrics, .discovery-page .discovery-identity-copy { gap: 2px; }
+      .discovery-page .discovery-identity-copy { gap: 2px; }
+      .discovery-page .discovery-creator-row > .discovery-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 12px;
+        line-height: 16px;
+      }
+      .discovery-page .discovery-creator-row > .discovery-metrics > div { display: grid; gap: 0; min-width: 0; }
+      .discovery-page .discovery-creator-row > .discovery-metrics dd { text-align: start; font-weight: 600; }
       .discovery-page .discovery-tags { margin-top: 2px; }
       .discovery-row:has([data-discover-selection]:checked) { background: var(--blue-soft); }
       .discovery-row input[type=checkbox], .discovery-results-footer input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); cursor: pointer; }
@@ -3144,15 +3208,15 @@
       .discovery-video-author:hover:is(button) { color: var(--blue); }
       .discovery-video-author small { color: var(--muted); }
       .discovery-author-placeholder { display: grid; place-items: center; }
-      @container discovery-results (max-width: 920px) {
-        .discovery-creator-row { grid-template-columns: minmax(0,1fr) minmax(0,.65fr); gap: 12px; }
+      @container discovery-results (max-width: 760px) {
+        .discovery-page .discovery-creator-row { grid-template-columns: minmax(0, 1fr) minmax(0, 224px); gap: 8px 12px; }
         .discovery-creator-media { grid-column: 1 / -1; }
       }
       @container discovery-results (max-width: 480px) {
         .discovery-row { padding: 12px; }
-        .discovery-page .discovery-creator-media { grid-template-columns: repeat(2, minmax(0, 132px)); }
+        .discovery-page .discovery-creator-media { grid-template-columns: repeat(2, minmax(0, 120px)); }
         .discovery-page .discovery-video-row { gap: 8px; }
-        .discovery-creator-row { grid-template-columns: minmax(0,1fr); }
+        .discovery-page .discovery-creator-row { grid-template-columns: minmax(0, 1fr); }
         .discovery-creator-media { grid-template-columns: repeat(2,minmax(0,1fr)); }
         .discovery-video-row { grid-template-columns: minmax(72px,28%) minmax(0,1fr) 16px; gap: 8px; }
         .discovery-video-row > .discovery-pick { grid-column: 3; grid-row: 1; }
@@ -3197,7 +3261,7 @@
         padding: var(--feature-inset);
       }
       :is(.discovery-result-panel, .discovery-progress, .discovery-empty,
-        .creator-brief-card, .home-drawer-body, .pane-frame, .workbench-empty, .kol-top-tabs,
+        .creator-brief-card, .home-drawer-body, .pane-frame, .workbench-empty,
         .creator-import-row, .creator-ops-table,
         .recommendation-card, .home-full-post, .home-cooperation-record, .workbench-list,
         .home-account-popover) { border: 0; }
@@ -3349,8 +3413,8 @@
       :root[data-theme="dark"] :is(.workspace,.kol-shell) { --workspace-divider: #393e4a; }
       :root[data-theme="dark"] :is(.rail,.tabs,.shell,.home-creator-full,.detail-account,.asset-card,.workbench-row) { background: var(--bg); }
       :root[data-theme="dark"] :is(.kol-topbar,.composer,.dialog,.popover,.picker,.pane-frame,.detail-pane,.pane-content,.home-skill) { background: var(--paper); color: var(--ink); }
-      :root[data-theme="dark"] :is(.tabs button,.kol-top-tab,.text-button,.content-source-link) { color: var(--muted); }
-      :root[data-theme="dark"] :is(.tabs button.active,.kol-top-tab[aria-current="page"],.creator-rail-item[aria-current],.inline-reference) { background: var(--blue-soft); color: var(--blue); }
+      :root[data-theme="dark"] :is(.tabs button,.text-button,.content-source-link) { color: var(--muted); }
+      :root[data-theme="dark"] :is(.tabs button.active,.creator-rail-item[aria-current],.inline-reference) { background: var(--blue-soft); color: var(--blue); }
       :root[data-theme="dark"] .chat-mode-tabs > button.active { background: transparent; }
       :root[data-theme="dark"] .chat-mode-indicator { background: var(--blue-soft); }
       :root[data-theme="dark"] :is(.home-account-table,.home-account-table :is([role="row"],[role="cell"]),.home-account-head,.home-account-head [role="columnheader"]) { background: var(--paper); }
@@ -3361,7 +3425,9 @@
       :root[data-theme="dark"] .home-account-scroll [role="row"]:hover > [role="cell"],
       :root[data-theme="dark"] .home-account-scroll [data-selected="true"] > [role="cell"],
       :root[data-theme="dark"] .home-account-table [data-brief-active="true"] > [role="cell"] { background: var(--blue-soft); }
-      :root[data-theme="dark"] :is(.home-account-popover,.pane-tab.active,.rail .new-chat,.attachment-menu,.conversation-file,.conversation-mail-card,.compact-result) { background: var(--paper); color: var(--ink); }
+      :root[data-theme="dark"] :is(.home-account-popover,.pane-tab.active,.rail:not(.creator-conversation-rail) .new-chat,.attachment-menu,.conversation-file,.conversation-mail-card,.compact-result) { background: var(--paper); color: var(--ink); }
+      :root[data-theme="dark"] .kol-work-area > .creator-conversation-rail { background: var(--paper); }
+      :root[data-theme="dark"] .creator-conversation-rail .chat-mode-tabs { background: var(--control); }
       :root[data-theme="dark"] :is(.icon-button,.button:not(.primary)):hover { background: var(--control); }
       :root[data-theme="dark"] :is(.primary,.send-button,.mode-mark) { color: #fff; background: #315ed2; }
 
@@ -6181,16 +6247,17 @@ OTHER DEALINGS IN THE SOFTWARE.
             : ""}</span
         >`;
       }
-      function notify(message, symbol = "check") {
+      function notify(message, symbol = "check", creatorId = "") {
         clearTimeout(ui.toastTimer);
         document.getElementById("notification").innerHTML = /* HTML */ `<div
           class="toast"
         >
-          ${icon(symbol)}${esc(message)}
+          ${icon(symbol)}<span>${esc(message)}</span>
+          ${creatorId ? `<button type="button" class="toast-action" data-action="start-added-creator-chat" data-id="${esc(creatorId)}">开始会话</button>` : ""}
         </div>`;
         ui.toastTimer = setTimeout(
           () => (document.getElementById("notification").innerHTML = ""),
-          3200,
+          creatorId ? 10000 : 3200,
         );
       }
       function refsHTML(refs, remove = false) {
@@ -6198,9 +6265,9 @@ OTHER DEALINGS IN THE SOFTWARE.
       }
       const navItems = [
         ["workbench", "达人", "M486.4 51.2c144.0768 0 263.2704 42.3936 341.76 108.032C922.368 238.08 972.8 346.368 972.8 504.6784 972.8 747.4176 795.0336 921.6 486.4 921.6 177.7664 921.6 0 747.4176 0 504.6784 0 346.368 50.4832 238.0288 144.64 159.232 223.1296 93.5936 342.272 51.2 486.4 51.2zM870.4 504.6784c0-128-37.0688-207.616-107.9296-266.9056C702.5664 187.6992 606.72 153.6 486.4 153.6c-120.32 0-216.2176 34.0992-276.0704 84.1728C139.4688 297.0624 102.4 376.6784 102.4 504.6784 102.4 690.3808 233.8304 819.2 486.4 819.2S870.4 690.3808 870.4 504.6784z m-107.7248 16.2816a25.6 25.6 0 0 1-2.8672 34.4576C701.5424 607.5392 609.0752 665.6 486.4 665.6s-215.1424-58.0608-273.408-110.1824a25.6 25.6 0 0 1-2.8672-34.4576l40.448-51.6096a21.1968 21.1968 0 0 1 31.2832-3.072c43.6736 39.0656 113.1008 82.944 204.544 82.944s160.8704-43.8784 204.544-82.944a21.1968 21.1968 0 0 1 31.232 3.072l40.448 51.6096z"],
-        ["chat", "会话", "M512 64a448 448 0 1 1-225.344 835.264l-153.92 41.984a40.704 40.704 0 0 1-49.984-49.984l41.984-153.92A448 448 0 0 1 512 64z m0 85.312a362.688 362.688 0 0 0-313.6 545.088l17.088 29.184-31.872 116.8 116.8-31.872 29.184 17.024A362.688 362.688 0 1 0 512 149.312z m0 160.64v0.064c23.552 0 42.688 19.136 42.688 42.688v116.544l116.608 0.064a42.688 42.688 0 0 1 0 85.376l-116.608-0.064v116.672a42.688 42.688 0 1 1-85.376 0V554.624H352.704a42.688 42.688 0 1 1 0-85.312h116.608V352.64c0-23.552 19.136-42.624 42.688-42.688z"],
         ["discover", "发现", "M169.21 452.05h73c0-113.18 93-205.25 207.4-205.25v-72.61c-74.87 0-145.27 28.88-198.22 81.33s-82.18 122.28-82.18 196.53z", "M965.78 908.28l-213-210.93A382.6 382.6 0 0 0 841 452.05c0-103.61-40.73-201-114.69-274.26S554.14 64.27 449.62 64.27s-202.78 40.32-276.7 113.52-114.7 170.65-114.7 274.26 40.78 201 114.7 274.25 172.18 113.52 276.7 113.52c93.18 0 181.37-32.06 251.79-90.89l212.85 210.8zM449.62 767.21c-85.07 0-165-32.8-225.19-92.36s-93.2-138.65-93.2-222.8 33.1-163.28 93.2-222.8 140.12-92.37 225.19-92.37 165 32.81 225.19 92.37S768 367.89 768 452.05s-33.1 163.28-93.2 222.8-140.1 92.36-225.18 92.36z"],
         ["assets", "资产", "M510.4 243.2c8 27.2 33.6 44.8 60.8 44.8h259.2c0-35.2-28.8-64-64-64H504l6.4 19.2zM484.8 160h281.6c70.4 0 128 57.6 128 128v25.6c30.4 24 51.2 60.8 51.2 102.4v384c0 70.4-57.6 128-128 128H208c-70.4 0-128-57.6-128-128V224c0-70.4 57.6-128 128-128h164.8c46.4 0 89.6 25.6 112 64z m-112 0H208c-35.2 0-64 28.8-64 64v576c0 35.2 28.8 64 64 64h608c35.2 0 64-28.8 64-64V416c0-35.2-28.8-64-64-64H574.4c-56 0-105.6-36.8-121.6-89.6l-19.2-57.6c-8-27.2-32-44.8-60.8-44.8zM272 704h256c17.6 0 32 14.4 32 32s-14.4 32-32 32H272c-17.6 0-32-14.4-32-32s14.4-32 32-32z"],
+        ["chat", "会话", "M512 64a448 448 0 1 1-225.344 835.264l-153.92 41.984a40.704 40.704 0 0 1-49.984-49.984l41.984-153.92A448 448 0 0 1 512 64z m0 85.312a362.688 362.688 0 0 0-313.6 545.088l17.088 29.184-31.872 116.8 116.8-31.872 29.184 17.024A362.688 362.688 0 1 0 512 149.312z m0 160.64v0.064c23.552 0 42.688 19.136 42.688 42.688v116.544l116.608 0.064a42.688 42.688 0 0 1 0 85.376l-116.608-0.064v116.672a42.688 42.688 0 1 1-85.376 0V554.624H352.704a42.688 42.688 0 1 1 0-85.312h116.608V352.64c0-23.552 19.136-42.624 42.688-42.688z"],
       ];
       function kolNavigationIcon(id) {
         if (id === "mail") return icon("mail", "sm");
@@ -7003,7 +7070,7 @@ OTHER DEALINGS IN THE SOFTWARE.
         const inCreatorDetails = inWorkbench && Boolean(ui.homeFullId);
         const homeBriefOpen = inWorkbench && !inCreatorDetails && Boolean(ui.homeBriefId);
         const kolMode = state.mode === "KOL";
-        const paneOpen = inChat && state.mode === "KOL" && !ui.paneHidden;
+        const paneOpen = inChat && kolMode && !ui.paneHidden && !creatorChatEmptyState();
         const dockOpen = !inChat && !inWorkbench && state.mode === "KOL" && ui.dock && Boolean(conv.creatorId);
         const assetSideOpen = state.view === "assets" && !dockOpen && (ui.assetPreviewId || (ui.assetFolderOpen && !ui.assetTrashOpen));
         const sideOpen = paneOpen || dockOpen || homeBriefOpen || assetSideOpen;
@@ -7011,7 +7078,7 @@ OTHER DEALINGS IN THE SOFTWARE.
         if (!paneOpen || (ui.annotationConversation && ui.annotationConversation !== state.current)) resetAnnotation();
         app.innerHTML = `<div class="shell${kolMode ? " kol-shell" : ""}">
           ${kolMode ? renderKolTopbar(inChat && !paneOpen && state.kolChatMode === "general") : ""}
-          ${kolMode ? '<div class="kol-shell-body">' : ""}
+          ${kolMode ? `<div class="kol-shell-body">${renderKolNavigation()}<div class="kol-work-area">` : ""}
           ${kolMode ? (inChat || inCreatorDetails ? renderCreatorRail() : "") : renderRail()}
           <section class="workspace ${paneOpen && kolMode ? "pane-open" : ""}">
             <div class="workspace-body ${sideOpen ? "has-split" : ""}${homeBriefOpen ? " has-home-brief" : ""}${assetSideOpen ? " has-asset-preview" : ""}">
@@ -7023,19 +7090,19 @@ OTHER DEALINGS IN THE SOFTWARE.
                 <div class="main-content">${inChat ? renderChat() : renderMain()}</div>
               </main>
               ${sideOpen ? `<div class="side-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整侧栏宽度" aria-controls="${assetSideOpen ? "asset-preview-pane" : homeBriefOpen ? "home-creator-drawer" : dockOpen ? "conversation-dock" : "detail-pane"}"></div>` : ""}
-              ${inChat && state.mode === "KOL" ? renderPane() : ""}
+              ${paneOpen ? renderPane() : ""}
               ${dockOpen ? renderDock() : ""}
               ${homeBriefOpen ? renderHomeCreatorDrawer(ui.homeBriefId) : ""}
               ${assetSideOpen ? renderAssetPreviewPane(ui.assetPreviewId) : ""}
             </div>
           </section>
-          ${kolMode ? "</div>" : ""}
+          ${kolMode ? "</div></div>" : ""}
         </div>`;
         mailCardResize.disconnect();
         for (const card of app.querySelectorAll("[data-mail-card]")) mailCardResize.observe(card);
         const history = app.querySelector(".history");
         if (history) history.scrollTop = historyScroll;
-        app.querySelector('.kol-top-tabs [aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+        app.querySelector('.kol-navigation [aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
         loadAttachmentPreviews();
         for (const list of app.querySelectorAll(".chat-search-results-list"))
           list.scrollTop = chatSearchResults.get(list.dataset.resultId)?.scrollTop || 0;
@@ -7099,17 +7166,18 @@ OTHER DEALINGS IN THE SOFTWARE.
           edit?.select();
         }
       }
-      function renderKolTopbar(canOpenPane) {
+      function renderKolNavigation() {
         const englishLabels = { workbench: "Creators", discover: "Discover", assets: "Assets", chat: "Chat" };
-        const renderTab = ([id, label]) => `<button type="button" class="kol-top-tab" data-action="nav" data-view="${id}"${id === state.view ? ' aria-current="page"' : ""}>${kolNavigationIcon(id)}${uiText(label, englishLabels[id])}</button>`;
+        return `<nav class="kol-navigation" aria-label="${uiText("主导航","Main navigation")}">
+          ${navItems.map(([id, label]) => `<button type="button" class="kol-nav-item" data-action="nav" data-view="${id}"${id === state.view ? ' aria-current="page"' : ""}>${kolNavigationIcon(id)}<span>${uiText(label, englishLabels[id])}</span></button>`).join("")}
+        </nav>`;
+      }
+
+      function renderKolTopbar(canOpenPane) {
         return `<header class="kol-topbar">
           <div class="kol-brand">
             <span class="mode-mark" aria-hidden="true">T</span><strong>Teammate KOL</strong>
           </div>
-          <nav class="kol-top-tabs" aria-label="${uiText("主导航","Main navigation")}">
-            <div class="kol-top-tab-group">${navItems.filter(([id]) => id !== "chat").map(renderTab).join("")}</div>
-            <div class="kol-top-tab-group">${renderTab(navItems.find(([id]) => id === "chat"))}</div>
-          </nav>
           <div class="kol-top-tools">
             ${state.view === "chat" || (state.view === "workbench" && ui.homeFullId) ? `<button type="button" class="icon-button mobile-menu" data-action="mobile-rail" aria-label="会话导航" aria-expanded="${ui.railOpen}">${icon("users")}</button>` : ""}
             ${canOpenPane ? `<button type="button" class="icon-button pane-close" data-action="show-pane" aria-label="打开侧边栏" title="打开侧边栏">${icon("panel")}</button>` : ""}
@@ -7123,6 +7191,37 @@ OTHER DEALINGS IN THE SOFTWARE.
         return creators.filter((person) => state.library[person.id]);
       }
 
+      function creatorChatPlatform() {
+        return ui.creatorRailPlatform || composerAccountPlatform() || homePlatforms[0];
+      }
+
+      function creatorChatEmptyState() {
+        if (state.kolChatMode !== "creator") return "";
+        const accounts = savedCreators();
+        if (!accounts.length) return "library";
+        const platform = creatorChatPlatform();
+        if (!accounts.some((account) => account.platform === platform)) return "platform";
+        return accounts.some((account) => account.id === current().creatorId && account.platform === platform) ? "" : "selection";
+      }
+
+      function renderCreatorChatEmpty(empty) {
+        const platform = creatorChatPlatform();
+        const libraryEmpty = empty === "library";
+        const selection = empty === "selection";
+        const title = libraryEmpty ? "添加达人，开始会话" : selection ? "选择一个达人账号" : platform + " 暂无达人";
+        const hint = libraryEmpty ? "找到或导入达人后，就可以按平台账号跟进合作。"
+          : selection ? "从会话导航选择一个账号，开始或继续跟进。"
+          : "切换到有达人的平台，或添加 " + platform + " 达人。";
+        return `<section class="creator-chat-empty" aria-labelledby="creator-chat-empty-title"><div class="creator-chat-empty-content">
+          <h2 id="creator-chat-empty-title">${esc(title)}</h2>
+          <p>${esc(hint)}</p>
+          ${selection ? "" : `<div class="workbench-empty-actions">
+            <button type="button" class="button primary" data-action="home-discover" data-platform="${esc(libraryEmpty ? "全部平台" : platform)}">${icon("search","sm")}发现达人</button>
+            ${renderHomeImportButton()}
+          </div>`}
+        </div></section>`;
+      }
+
       function renderCreatorRail() {
         const inDetails = state.view === "workbench" && Boolean(ui.homeFullId);
         const activeId = inDetails ? ui.homeFullId : current().creatorId;
@@ -7134,18 +7233,19 @@ OTHER DEALINGS IN THE SOFTWARE.
             ${[["creator", "达人"], ["general", "通用"]].map(([id, name]) =>
               `<button type="button" class="${id === mode ? "active" : ""}" data-action="kol-chat-mode" data-id="${id}" aria-pressed="${id === mode}">${name}</button>`).join("")}
           </div>`;
-        const selected = inDetails ? ui.homeDetailPlatform : ui.creatorRailPlatform || composerAccountPlatform() || homePlatforms[0];
+        const selected = inDetails ? ui.homeDetailPlatform : creatorChatPlatform();
+        const libraryEmpty = !inDetails && !general && !savedCreators().length;
         const filters = [...new Set([...homePlatforms, selected])];
-        const entries = creators.filter((person) => person.platform === selected && (person.id === activeId || state.library[person.id]));
+        const entries = creators.filter((person) => person.platform === selected && ((inDetails && person.id === activeId) || state.library[person.id]));
         const platformControl = `<select id="creator-rail-platform" class="filter-select" aria-label="${inDetails ? "达人详情平台" : "达人会话平台"}">${options(filters, selected)}</select>`;
         const creatorList = () => entries.map((person) =>
           `<button type="button" class="creator-rail-item" data-action="${inDetails ? "home-full-detail" : "creator-chat"}" data-id="${esc(person.id)}" ${activeId === person.id ? 'aria-current="true"' : ""} title="${esc(person.handle)}">
             ${photo(person.id, "avatar small")}<span class="truncate">${esc(person.name)}</span>
-          </button>`).join("") || '<div class="empty">该平台暂无达人</div>';
+          </button>`).join("") || `<div class="empty">${esc(selected)} 暂无达人</div>`;
         return `<aside class="rail creator-conversation-rail ${ui.railOpen ? "open" : ""}" data-chat-mode="${mode}" aria-label="${general ? "通用会话" : "切换达人"}">
           ${switcher}<div class="creator-rail-body"><div class="creator-rail-viewport"><div class="creator-rail-panel">
-            <div class="creator-rail-control">${general ? `<button type="button" class="button new-chat" data-action="new-chat" ${[GENERAL_DRAFT_ID, SIMILAR_DRAFT_ID].includes(state.current) ? 'aria-current="true"' : ""}>${icon("plus", "sm")}新会话</button>` : platformControl}</div>
-            <div class="creator-rail-list">${general ? renderGeneralHistory() : creatorList()}</div>
+            ${libraryEmpty ? "" : `<div class="creator-rail-control">${general ? `<button type="button" class="button new-chat" data-action="new-chat" ${[GENERAL_DRAFT_ID, SIMILAR_DRAFT_ID].includes(state.current) ? 'aria-current="true"' : ""}>${icon("plus", "sm")}新会话</button>` : platformControl}</div>`}
+            <div class="creator-rail-list">${general ? renderGeneralHistory() : libraryEmpty ? "" : creatorList()}</div>
           </div></div></div>
         </aside>`;
       }
@@ -7534,21 +7634,24 @@ OTHER DEALINGS IN THE SOFTWARE.
       }
       function renderCreatorChatHeader(id) {
         return `<header class="cooperation-context creator-chat-context">
-          ${photo(id, "avatar small")}
-          <div class="grow"><strong class="truncate">${esc(creator(id).name)}</strong>
-            <small class="creator-chat-platform">${platformIcon(composerAccountPlatform())}${esc(composerAccountPlatform())}</small></div>
-          <button type="button" class="button ghost small" data-action="creator-detail" data-id="${esc(id)}">达人资料</button>
-          <button type="button" class="button ghost small" data-action="creator-mail" data-id="${esc(id)}">${icon("mail","sm")}邮件</button>
-          ${state.mode === "KOL" && ui.paneHidden ? `<button type="button" class="icon-button pane-close" data-action="show-pane" aria-label="打开侧边栏" title="打开侧边栏">${icon("panel", "sm")}</button>` : ""}
+          <div class="creator-chat-profile">
+            ${photo(id, "avatar small")}
+            <div class="grow"><strong class="truncate">${esc(creator(id).name)}</strong>
+              <small class="creator-chat-platform">${platformIcon(composerAccountPlatform())}${esc(composerAccountPlatform())}</small></div>
+          </div>
+          <div class="creator-chat-actions">
+            <button type="button" class="button ghost small" data-action="creator-detail" data-id="${esc(id)}">达人资料</button>
+            <button type="button" class="button ghost small" data-action="creator-mail" data-id="${esc(id)}">${icon("mail","sm")}邮件</button>
+            ${state.mode === "KOL" && ui.paneHidden ? `<button type="button" class="icon-button pane-close" data-action="show-pane" aria-label="打开侧边栏" title="打开侧边栏">${icon("panel", "sm")}</button>` : ""}
+          </div>
         </header>`;
       }
 
       function renderChat(dock = false, inMail = false) {
         const conv = current();
         const kol = state.mode === "KOL";
-        if (!dock && !inMail && kol && state.kolChatMode === "creator" && !conv.creatorId) {
-          return '<div class="workbench-empty"><h2>选择一个达人账号</h2><p>从左侧选择达人，或到达人列表添加账号。</p><button class="button primary" data-action="nav" data-view="workbench">返回达人列表</button></div>';
-        }
+        const creatorEmpty = !dock && !inMail && kol && creatorChatEmptyState();
+        if (creatorEmpty) return renderCreatorChatEmpty(creatorEmpty);
         const empty = !conv.messages.length;
         if (empty && !conv.creatorId && (dock || !kol)) {
           return dock
@@ -11770,17 +11873,20 @@ ${esc(asset.body)}</textarea></div>`;
         render();
         document.getElementById(moveFocus ? "pane-asset-title" : "pane-asset-category")?.focus({ preventScroll: true });
       }
-      function openKolChat(mode = state.kolChatMode || (current()?.creatorId ? "creator" : "general"), { railOpen = false } = {}) {
+      function openKolChat(mode = state.kolChatMode || (state.library[current()?.creatorId] ? "creator" : "general"), { railOpen = false } = {}) {
         const lastId = state.kolChatLast?.[mode];
         const last = state.conversations.find((conv) => conv.id === lastId);
         const active = current();
         if (mode === "creator") {
           const recent = state.conversations.filter((conv) => conv.mode !== "Work" && conv.creatorId && state.library[conv.creatorId] && !conv.demoArchived)
             .sort((a,b) => (b.usedAt || 0) - (a.usedAt || 0))[0];
-          const id = [last, active, recent].find((conv) => conv?.creatorId && state.library[conv.creatorId])?.creatorId || savedCreators()[0]?.id;
+          const platform = ui.creatorRailPlatform;
+          const eligible = savedCreators().filter((account) => !platform || platform === account.platform);
+          const id = [last, active, recent].find((conv) => eligible.some((account) => account.id === conv?.creatorId))?.creatorId || eligible[0]?.id;
           if (id) return openCreatorChat(id, { focus: false, railOpen });
           state.kolChatMode = "creator";
-          navigate("chat", { railOpen });
+          ui.creatorRailPlatform ||= creatorChatPlatform();
+          navigate("chat", { railOpen, paneHidden: false });
           return;
         }
         const next = [GENERAL_DRAFT_ID, SIMILAR_DRAFT_ID].includes(lastId) ? generalDraft(lastId)
@@ -13792,6 +13898,8 @@ ${esc(asset.body)}</textarea></div>`;
             break;
           }
           case "confirm-import": {
+            const fromCreatorChat = state.view === "chat" && state.kolChatMode === "creator";
+            const libraryWasEmpty = fromCreatorChat && !savedCreators().length;
             const batch = currentImportBatch();
             const rows = (batch?.rows || []).filter((row) => row.selected && !state.library[row.creatorId]);
             if (!rows.length) break;
@@ -13806,8 +13914,10 @@ ${esc(asset.body)}</textarea></div>`;
             ui.homeSearch = "";
             ui.homeFilters = {};
             ui.homePicked.clear();
-            navigate("workbench");
-            notify("已加入达人库 " + imported.length + " 个平台账号。");
+            if (libraryWasEmpty) ui.creatorRailPlatform = imported[0].platform;
+            if (fromCreatorChat) navigate("chat", { railOpen:ui.railOpen, paneHidden:false });
+            else navigate("workbench");
+            notify("已加入达人库 " + imported.length + " 个平台账号。", "check", imported.length === 1 ? imported[0].id : "");
             break;
           }
           case "home-platform":
@@ -13992,7 +14102,7 @@ ${esc(asset.body)}</textarea></div>`;
             }
             if (view === "chat" && state.mode === "KOL" && state.view !== "chat") openKolChat();
             else if (state.view !== view || ui.homeFullId || ui.homeBriefId) navigate(view);
-            app.querySelector('.kol-top-tab[aria-current="page"]')?.focus({ preventScroll: true });
+            app.querySelector('.kol-nav-item[aria-current="page"]')?.focus({ preventScroll: true });
             break;
           }
           case "mobile-rail":
@@ -14382,6 +14492,11 @@ ${esc(asset.body)}</textarea></div>`;
             render();
             notify(creator(id).name + " 已标记为“已建联”。");
             break;
+          case "start-added-creator-chat":
+            clearTimeout(ui.toastTimer);
+            document.getElementById("notification").replaceChildren();
+            if (!state.library[id]) break;
+            // Fall through to the regular account conversation entry.
           case "creator-chat":
             openCreatorChat(id);
             break;
@@ -14427,7 +14542,7 @@ ${esc(asset.body)}</textarea></div>`;
             break;
           case "home-discover":
             ui.discoveryMode = "creator";
-            ui.discoveryPlatform = ui.homePlatform;
+            ui.discoveryPlatform = button.dataset.platform || ui.homePlatform;
             ui.discoveryDraft = "";
             ui.discoveryOrder = "relevance";
             ui.discoveryRegion = ui.discoveryFollowerBand = "";
@@ -14481,7 +14596,7 @@ ${esc(asset.body)}</textarea></div>`;
             for (const id of ids) addCreator(id);
             ui.discoveryPicked.clear();
             updateDiscoveryResults({ preserveScroll: true });
-            if (ids.length) notify("已加入达人库 " + ids.length + " 位");
+            if (ids.length) notify("已加入达人库 " + ids.length + " 位", "check", ids.length === 1 ? ids[0] : "");
             break;
           }
           case "library-view":
@@ -15643,8 +15758,8 @@ ${esc(asset.body)}</textarea></div>`;
         if (input.id === "creator-rail-platform") {
           if (ui.homeFullId && state.view === "workbench") ui.homeDetailPlatform = input.value;
           else ui.creatorRailPlatform = input.value;
-          const rail = input.closest(".creator-conversation-rail");
-          rail.outerHTML = renderCreatorRail();
+          if (state.view === "chat") render();
+          else input.closest(".creator-conversation-rail").outerHTML = renderCreatorRail();
           document.getElementById(input.id)?.focus({ preventScroll: true });
           return;
         }
@@ -16067,7 +16182,7 @@ ${esc(asset.body)}</textarea></div>`;
         save();
       }
 
-      const demoVersion = "0.2.2";
+      const demoVersion = "0.2.3";
       const releaseRepo = "chenjj2578459615-stack/teammate-kol-demo";
       const releasePage = "https://github.com/" + releaseRepo + "/releases/latest";
       const accountName = "Luma 团队";
